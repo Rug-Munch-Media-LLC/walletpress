@@ -4,6 +4,12 @@ on:
   pull_request:
     types: [opened, synchronize]
 
+# 2026-12-10: superseded runs were filling the Actions queue (247 waiting
+# on a 4-slot pool) and starving required checks. Cancel the old run.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   ai-review:
     runs-on: ubuntu-latest
